@@ -1,0 +1,31 @@
+name: Sync docs to Slite
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install requests pyyaml openai
+
+      - name: Update Slite notes
+        env:
+          SLITE_API_KEY: ${{ secrets.SLITE_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+          DRY_RUN: "1"          # change to "0" to really update Slite
+        run: python scripts/update_slite.py
