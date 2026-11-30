@@ -14,6 +14,9 @@ from utils.vector_store import create_vector_store, delete_vector_store
 from utils.rag_chain import create_rag_chain
 from utils.question_rewriter import rewrite_question
 
+# Docs sync test: verifying Slite workflow
+
+
 load_dotenv()
 
 st.set_page_config(page_title="GitHub Codebase Assistant", page_icon="💻")
